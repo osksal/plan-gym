@@ -6,8 +6,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#F2F3F6",
- "theme_color": "#1F5BE0",
+ "background_color": "#0F1013",
+ "theme_color": "#0F1013",
  "lang": "es",
  "description": "Plan semanal de entreno, cargas, peso y comida.",
  "icons": [

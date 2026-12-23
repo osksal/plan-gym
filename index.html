@@ -253,9 +253,15 @@ details.card>.in{padding:0 var(--s2) var(--s2)}
 .ex .rec .s small{display:block;font-size:12px;color:var(--text-2)}
 .ex .none{padding:12px 0;color:var(--text-2);font-size:14px}
 .cgh{margin:var(--s3) 4px var(--s1);font-size:14px;color:var(--text-2);font-weight:650}
-.vbars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:120px;margin-top:var(--s2)}
-.vbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--text-2)}
-.vbars i{display:block;width:100%;max-width:22px;border-radius:6px 6px 2px 2px;background:var(--primary)}
+.vbars{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:150px;margin-top:var(--s2)}
+.vbars>div{display:grid;grid-template-rows:20px 1fr 30px;justify-items:center;min-width:0;height:100%;font-size:11px;color:var(--text-2)}
+.vbars>div>b{align-self:end;padding-bottom:3px;line-height:1}
+.vbars>div>.bw{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.vbars>div>span{align-self:start;padding-top:5px;line-height:1.15;text-align:center;white-space:nowrap}
+.vbars i{display:block;width:100%;max-width:22px;min-height:2px;border-radius:5px 5px 2px 2px;background:var(--primary)}
+.vbars i.zero{background:var(--line);border-radius:1px}
+.vgoal{position:absolute;left:0;right:0;bottom:calc(30px + (100% - 50px) * var(--g));border-top:1.5px dashed color-mix(in srgb,var(--text-2) 55%,transparent);pointer-events:none}
+.vgoal em{position:absolute;right:0;top:-16px;font-style:normal;font-size:10px;color:var(--text-2);background:var(--surface);padding:0 3px}
 .vbars i.lo{background:var(--line-strong)}
 .vbars b{font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -389,23 +395,31 @@ details.card>summary::after{transition:transform .2s cubic-bezier(.2,.8,.2,1),ma
 .ldfoot .btn.pri{flex:1;min-height:50px;font-size:16px}
 .markrow .btn .ic.s{margin-right:4px}
 @media (prefers-reduced-motion:reduce){#logDlg,#logDlg::backdrop{transition:none}}
-.srow{display:grid;grid-template-columns:118px 1fr 76px;align-items:center;gap:10px;min-height:38px;font-size:14px}
-.sn{display:flex;align-items:center;gap:6px;font-weight:600}
+.srow{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.slegend+.srow{border-top:0}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s1);font-size:15px}
+.sn{display:flex;align-items:center;gap:7px;font-weight:650;min-width:0}
 .pri-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--primary);flex:none;vertical-align:middle}
-.strack{position:relative;height:14px;border-radius:999px;background:var(--surface-2);overflow:hidden}
-.strack .zone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--success) 22%,transparent);border-left:2px solid var(--success);border-right:2px solid var(--success)}
-.strack .sfill{position:absolute;left:0;top:3px;bottom:3px;border-radius:999px;background:color-mix(in srgb,var(--primary) 45%,transparent);transform-origin:left;animation:grow .6s var(--ease-out) backwards}
-.strack .sdone{position:absolute;left:0;top:3px;bottom:3px;border-radius:999px;background:var(--primary)}
+.sv{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text-2);font-size:13px}
+.sv b{font-size:17px;font-weight:800;font-stretch:115%;color:var(--text);margin-right:4px}
 .srow.lo .sv b{color:var(--hot-ink)}
-.sv{text-align:right;font-variant-numeric:tabular-nums}
+.strack{position:relative;height:10px;border-radius:999px;background:var(--surface-2)}
+.strack .sfill,.strack .sdone{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.strack .sfill{background:color-mix(in srgb,var(--primary) 38%,var(--surface-2));transform-origin:left;animation:grow .6s var(--ease-out) backwards}
+.strack .sdone{background:var(--primary)}
+.strack .zone{position:absolute;bottom:-7px;height:3px;border-radius:2px;background:var(--success)}
+.slegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-2);margin:0 0 6px}
+.slegend i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:5px;vertical-align:middle}
 .sv b{font-size:17px;font-weight:800;font-stretch:118%}
 @keyframes grow{from{transform:scaleX(0)}}
 .vseg{margin-top:var(--s2)}
-.vbars.m4{grid-template-columns:repeat(4,1fr);gap:14px;height:150px}
+.vbars.m4{grid-template-columns:repeat(4,1fr);gap:14px;height:170px}
 .vbars.m4 i{max-width:56px;border-radius:10px 10px 4px 4px}
 .vbars.m4 b{font-size:16px}
-.vbars.all{grid-template-columns:repeat(var(--cols),1fr);gap:3px}
-.vbars.all span{font-size:9px}
+.vbars.all{grid-template-columns:repeat(var(--cols),1fr);gap:2px}
+.vbars.all>div>span{font-size:9.5px}
+.vbars.all i{border-radius:3px 3px 1px 1px}
+.vbars.all>div.ny{border-left:1px solid var(--line);padding-left:1px}
 .vbars i{transform-origin:bottom;animation:rise .5s var(--ease-out) backwards}
 @keyframes rise{from{transform:scaleY(0)}}
 @media (prefers-reduced-motion:reduce){.strack .sfill,.vbars i{animation:none}}
@@ -524,10 +538,7 @@ details.sess>summary .sub{display:block;font-size:13px;font-weight:500;color:var
     <div class="sec"><h2>Días en el gimnasio</h2><div class="card" id="visCard"></div></div>
     <div class="sec"><h2>Cómo va cada semana</h2>
       <div class="card"><table><tbody>
-        <tr><td><b>Vuelta</b></td><td class="meta" style="padding-left:var(--s2)">~10 % menos de peso · 2–3 en reserva</td></tr>
-        <tr><td><b>Progresión</b></td><td class="meta" style="padding-left:var(--s2)">Multiarticulares 1–2 en reserva · aislamientos, última al fallo</td></tr>
-        <tr><td><b>Última dura</b></td><td class="meta" style="padding-left:var(--s2)">Igual que progresión, buscando los objetivos</td></tr>
-        <tr><td><b>Descarga</b></td><td class="meta" style="padding-left:var(--s2)">Mismos pesos, un tercio menos de series</td></tr>
+        <tr><td><b>Progresión</b></td><td class="meta" style="padding-left:var(--s2)">Todas las semanas igual: multiarticulares 1–2 en reserva · aislamientos, última al fallo. Sin semanas de descarga.</td></tr>
       </tbody></table></div>
     </div>
     <div class="sec"><h2>Series por semana</h2><p class="small">Series efectivas de tu rutina actual en una semana normal: las directas cuentan 1 y las indirectas ½ (los remos para el bíceps, los presses para el tríceps). Franja: rango útil para crecer. Relleno oscuro: lo hecho esta semana.</p><div class="card" id="bars" style="margin-top:var(--s2)"></div></div>
@@ -622,7 +633,7 @@ details.sess>summary .sub{display:block;font-size:13px;font-weight:500;color:var
           <tr><td>Cena: otro plato de la semana</td><td class="n">~670</td></tr>
           <tr><td><b>Total</b></td><td class="n"><b>~2.620 kcal · ~145 g prot.</b></td></tr>
         </tbody></table>
-        <p class="small" style="margin-top:var(--s1)"><b>Fin de semana y cena del viernes</b>: sin plan fijo, pero que cada comida sea un plato de verdad (~650 kcal). Si comes fuera, pide hidratos + proteína y añade pan o postre. Los días que no llegues, batido extra: bebida de avena + proteína + plátano (~350 kcal).</p>
+        <p class="small" style="margin-top:var(--s1)"><b>Viernes y fin de semana en Lloret</b>: sin plan fijo, pero que cada comida sea un plato de verdad (~650 kcal). Si comes fuera, pide hidratos + proteína y añade pan o postre. Los días que no llegues, batido extra: bebida de avena + proteína + plátano (~350 kcal).</p>
       </div>
       <details class="card" open><summary><span>Desayuno fijo<small>~850 kcal · ~40 g proteína</small></span></summary><div class="in">
         <table><tbody>
@@ -731,23 +742,23 @@ const SHOP = [
   ['Merienda',[['Skyr o yogur griego','6'],['Frutos secos','200 g'],['Fruta','semana']]]];
 
 const KCAL = 2650;
-/* Weeks of the plan (Monday). w = effort index: 0 vuelta, 1–3 progresión, 4 última dura, 5 descarga */
+/* Weeks of the plan (Monday). w = effort index: 0 vuelta (only the first week, already done), 1–3 progresión. No deload weeks. */
 const WK = [
   {start:'2026-11-30', mes:'dic', label:'S1', fase:'Vuelta', w:0, menu:''},
   {start:'2026-12-07', mes:'dic', label:'S2', fase:'Progresión', w:1, menu:''},
   {start:'2026-12-14', mes:'dic', label:'S3', fase:'Progresión', w:2, menu:''},
   {start:'2026-12-21', mes:'dic', label:'S4', fase:'Progresión · Navidad', w:3, menu:'A', nota:'Si se cae una sesión por las fiestas, mantén el domingo de pierna y sigue sin recuperar.'},
   {start:'2026-12-28', mes:'ene', label:'S0', fase:'Arranque', w:1, menu:'B', nota:'El plan empieza oficialmente el viernes 1 de enero. El domingo 3, pierna.'},
-  {start:'2027-01-04', mes:'ene', label:'S1', fase:'Vuelta', w:0, menu:'C', nota:'Después de las fiestas: unos 10 % menos de peso y 2–3 repeticiones en reserva.'},
+  {start:'2027-01-04', mes:'ene', label:'S1', fase:'Progresión', w:2, menu:'C'},
   {start:'2027-01-11', mes:'ene', label:'S2', fase:'Progresión', w:2, menu:'D'},
   {start:'2027-01-18', mes:'ene', label:'S3', fase:'Progresión', w:3, menu:'A'},
-  {start:'2027-01-25', mes:'ene', label:'S4', fase:'Última dura', w:4, menu:'B', nota:'Semana de objetivos. En febrero se empieza con una semana de descarga.'},
-  {start:'2027-02-01', mes:'feb', label:'S1', fase:'Descarga', w:5, nota:'Mismos pesos, un tercio menos de series y 3 repeticiones en reserva. Es para recuperar, no para progresar.'},
-  {start:'2027-02-08', mes:'feb', label:'S2', fase:'Progresión', w:2, nota:'Bloque 2. Vuelve a los pesos de la última dura y sigue la doble progresión.'},
+  {start:'2027-01-25', mes:'ene', label:'S4', fase:'Progresión', w:3, menu:'B'},
+  {start:'2027-02-01', mes:'feb', label:'S1', fase:'Progresión', w:3},
+  {start:'2027-02-08', mes:'feb', label:'S2', fase:'Progresión', w:3},
   {start:'2027-02-15', mes:'feb', label:'S3', fase:'Progresión', w:3},
   {start:'2027-02-22', mes:'feb', label:'S4', fase:'Progresión', w:3},
-  {start:'2027-03-01', mes:'mar', label:'S1', fase:'Última dura', w:4, nota:'Semana de objetivos del bloque 2.'},
-  {start:'2027-03-08', mes:'mar', label:'S2', fase:'Descarga', w:5, nota:'Fin del bloque 2: fotos, cintura y media de peso. Pídeme el bloque 3 con esos datos.'}];
+  {start:'2027-03-01', mes:'mar', label:'S1', fase:'Progresión', w:3},
+  {start:'2027-03-08', mes:'mar', label:'S2', fase:'Progresión', w:3, nota:'Última semana del plan: fotos, cintura y media de peso. Pídeme el siguiente con esos datos.'}];
 const MONTHS = [['dic','Diciembre · preparación','Diciembre'],['ene','Enero 2027 · bloque 1','Enero'],['feb','Febrero 2027 · bloque 2','Febrero'],['mar','Marzo 2027 · cierre del bloque 2','Marzo']];
 /* Logged sessions (from Symmetry screenshots). sets: [kg, reps]; kg 0 = peso corporal */
 const LOG = [
@@ -867,7 +878,7 @@ const ING = [
   {burger:2, patata:300}, {pollo:150, boniato:300, aceite:1}];
 /* What the whole week needs besides the dishes: breakfast every day and the afternoon snack. */
 const DAILY = {avena:300, muesli:80, prote:30, platano:1, cacahuete:20, creatina:5, skyr:1, fsecos:40, fruta:1};
-const SLOTS = 9; /* lunes–jueves comida y cena + viernes cena; el viernes a mediodía, poke */
+const SLOTS = 8; /* lunes–jueves comida y cena; el viernes, poke a mediodía y cena en Lloret */
 
 /* ---------- helpers ---------- */
 const load = k => { try { const v = JSON.parse(localStorage.getItem('pg-' + k)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
@@ -1086,14 +1097,16 @@ const drawVisits = () => {
   const first = Object.keys(VISITS_M).sort()[0], months = [];
   if (visSpan === '4') { for (let i = 3; i >= 0; i--) { const d = pd(TODAY.slice(0, 8) + '01'); d.setMonth(d.getMonth() - i); months.push(iso(d).slice(0, 7)); } }
   else { const d = pd(first + '-01'); while (iso(d).slice(0, 7) <= TODAY.slice(0, 7)) { months.push(iso(d).slice(0, 7)); d.setMonth(d.getMonth() + 1); } }
-  const max = Math.max(12, ...months.map(cnt)), total = months.reduce((a, m) => a + cnt(m), 0);
+  const max = Math.max(14, ...months.map(cnt)), total = months.reduce((a, m) => a + cnt(m), 0);
   const weeks = visSpan === '4' ? Math.max(1, (dn(TODAY) - dn(months[0] + '-01')) / 7 + 1) : Math.max(1, (dn(TODAY) - dn(first + '-01')) / 7 + 1);
   const perW = total / weeks, best = months.reduce((b, m) => cnt(m) > cnt(b) ? m : b, months[0]);
   const mlab = m => `${MES[Number(m.slice(5)) - 1]}${visSpan === 'all' && m.slice(5) === '01' ? ' ' + m.slice(2, 4) : ''}`;
   $('visCard').innerHTML = `<div class="seg sm vseg" role="group" aria-label="Periodo" id="visSeg"><button type="button" data-s="4" aria-pressed="${visSpan === '4'}">4 meses</button><button type="button" data-s="all" aria-pressed="${visSpan === 'all'}">Todo</button></div>
     <div class="sumgrid"><div><span>${visSpan === '4' ? 'En 4 meses' : 'Desde ' + MES[Number(first.slice(5)) - 1] + ' ' + first.slice(0, 4)}</span><b>${total}</b></div><div><span>Por semana</span><b>${f1(perW)}</b></div><div><span>Mejor mes</span><b style="font-size:18px;white-space:nowrap">${cnt(best)} <span class="small">${MES[Number(best.slice(5)) - 1]} ${best.slice(2, 4)}</span></b></div></div>
-    <div class="vbars ${visSpan === '4' ? 'm4' : 'all'}" style="--cols:${months.length}" role="img" aria-label="Días de gimnasio por mes">${months.map((m, k) => { const n = cnt(m); return `<div><b>${visSpan === '4' || n === cnt(best) ? n || '' : ''}</b><i class="${n < 8 ? 'lo' : ''}" style="height:${Math.max(2, n / max * (visSpan === '4' ? 110 : 84))}px;animation-delay:${k * (visSpan === '4' ? 50 : 15)}ms"></i><span>${visSpan === '4' || k % 3 === 0 ? mlab(m) : ''}</span></div>`; }).join('')}</div>
-    <p class="small" style="margin-top:var(--s2)">Hasta el ${dlabel(VISITS_TO)}, entradas de Basic-Fit; después, los entrenos que registras o marcas. En gris, menos de 8 al mes. Objetivo: 3 por semana (12–13 al mes).</p>`;
+    <div class="vbars ${visSpan === '4' ? 'm4' : 'all'}" style="--cols:${months.length}" role="img" aria-label="Días de gimnasio por mes: ${months.map(m => mlab(m) + ' ' + cnt(m)).join(', ')}">${months.map((m, k) => { const n = cnt(m), jan = visSpan === 'all' && m.slice(5) === '01' && k > 0;
+      const lab = visSpan === '4' ? MES[Number(m.slice(5)) - 1] : (k % 3 === 0 ? MES[Number(m.slice(5)) - 1] + (m.slice(5) === '01' || k === 0 ? '<br>' + m.slice(2, 4) : '') : '');
+      return `<div class="${jan ? 'ny' : ''}"><b>${visSpan === '4' || (n === cnt(best) && n) ? n || '' : ''}</b><span class="bw"><i class="${n === 0 ? 'zero' : n < 8 ? 'lo' : ''}" style="height:${n ? n / max * 100 : 0}%;animation-delay:${k * (visSpan === '4' ? 50 : 15)}ms"></i></span><span>${lab}</span></div>`; }).join('')}<span class="vgoal" style="--g:${12 / max}" aria-hidden="true"><em>12</em></span></div>
+    <p class="small" style="margin-top:var(--s2)">Hasta el ${dlabel(VISITS_TO)}, entradas de Basic-Fit; después, los entrenos que registras o marcas. En gris, menos de 8 al mes. La línea discontinua es el objetivo: 12 al mes (3 por semana).</p>`;
 };
 $('visCard').addEventListener('click', e => { const b = e.target.closest('#visSeg [data-s]'); if (b) { visSpan = b.dataset.s; drawVisits(); } });
 const drawMonth = () => {
@@ -1132,11 +1145,13 @@ const drawSets = () => {
   const plan = setsByMuscle(2), W = WK[curIdx()], done = doneByMuscle(W.start), MAX = 20;
   const rows = Object.keys(GOAL).sort((a, b) => (PRIOR.includes(b) - PRIOR.includes(a)) || (plan[b] || 0) - (plan[a] || 0));
   const under = rows.filter(g => (plan[g] || 0) < GOAL[g][0]);
-  $('bars').innerHTML = `<p class="meta" style="margin-bottom:12px">${under.length ? `Por debajo del rango útil: <b>${under.join(', ')}</b>.` : 'Todos los grupos están dentro de su rango útil.'} Las prioridades llevan <span class="pri-dot" aria-hidden="true"></span>.</p>` +
-    rows.map(g => { const v = plan[g] || 0, d = Math.min(done[g] || 0, v), [lo, hi] = GOAL[g], st = v < lo ? 'lo' : v > hi ? 'hi' : 'ok';
-      return `<div class="srow ${st}"><span class="sn">${PRIOR.includes(g) ? '<span class="pri-dot" aria-hidden="true"></span>' : ''}${g}</span>
-        <div class="strack" role="img" aria-label="${g}: ${fkg(v)} series por semana, rango útil ${lo} a ${hi}, ${fkg(done[g] || 0)} hechas esta semana"><span class="zone" style="left:${lo / MAX * 100}%;width:${(hi - lo) / MAX * 100}%"></span><span class="sfill" style="width:${v / MAX * 100}%"></span><span class="sdone" style="width:${d / MAX * 100}%"></span></div>
-        <span class="sv"><b>${fkg(v)}</b><span class="small">${done[g] ? ' · ' + fkg(done[g]) + ' hechas' : ''}</span></span></div>`; }).join('');
+  const MX = Math.max(MAX, ...rows.map(g => Math.max(plan[g] || 0, GOAL[g][1])));
+  const tp = rows.reduce((t, g) => t + (plan[g] || 0), 0), td = rows.reduce((t, g) => t + Math.min(done[g] || 0, plan[g] || 0), 0);
+  $('bars').innerHTML = `<p class="meta" style="margin-bottom:10px">${under.length ? `Por debajo del rango útil: <b>${under.join(', ')}</b>.` : 'Todos los grupos están dentro de su rango útil.'}${td ? ` Esta semana llevas <b>${fkg(td)} de ${fkg(tp)}</b>.` : ''}</p>
+    <div class="slegend" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--primary) 38%,var(--surface-2))"></i>Plan semanal</span><span><i style="background:var(--primary)"></i>Hechas esta semana</span><span><i style="background:var(--success);height:3px"></i>Rango útil (series/sem)</span><span><span class="pri-dot"></span> Prioridad</span></div>` +
+    rows.map(g => { const v = plan[g] || 0, dn0 = done[g] || 0, d = Math.min(dn0, v), [lo, hi] = GOAL[g], st = v < lo ? 'lo' : v > hi ? 'hi' : 'ok';
+      return `<div class="srow ${st}"><div class="shead"><span class="sn">${PRIOR.includes(g) ? '<span class="pri-dot" aria-hidden="true"></span>' : ''}${g}</span><span class="sv"><b>${fkg(v)}</b>series${dn0 ? ' · ' + fkg(dn0) + ' hechas' : ''} · ${lo}–${hi}</span></div>
+        <div class="strack" role="img" aria-label="${g}: ${fkg(v)} series por semana, rango útil ${lo} a ${hi}, ${fkg(dn0)} hechas esta semana"><span class="sfill" style="width:${v / MX * 100}%"></span><span class="sdone" style="width:${d / MX * 100}%"></span><span class="zone" style="left:${lo / MX * 100}%;width:${(hi - lo) / MX * 100}%"></span></div></div>`; }).join('');
 };
 drawSets();
 
@@ -1257,7 +1272,7 @@ const drawCesta = () => {
     <div class="kh"><div class="plate xl" aria-hidden="true">${plateHTML(n, Math.min(pn, n)).replace('<div class="plate" aria-hidden="true">', '').replace(/<\/div>$/, '')}</div>
       <div><span class="small">Comida de la semana</span><b class="kt">${n} de ${SLOTS} comidas</b>
       <div class="wsw"><button type="button" class="btn ghost" id="kPrev" aria-label="Semana anterior" ${wIdx === 0 ? 'disabled' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${wrange(W.start)}</span><button type="button" class="btn ghost" id="kNext" aria-label="Semana siguiente" ${wIdx === WK.length - 1 ? 'disabled' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
-    <p class="meta" style="margin-top:12px">Elige qué cocinar y cuántas veces; cada comida coges el que te apetezca. Lunes a jueves comida y cena, más la cena del viernes. Viernes a mediodía, poke.</p>
+    <p class="meta" style="margin-top:12px">Elige qué cocinar y cuántas veces; cada comida coges el que te apetezca. Son 8: comida y cena de lunes a jueves. El viernes, poke a mediodía y cena en Lloret.</p>
     ${n ? `<div class="dchips">${chosen}</div>` : '<p class="meta" style="margin-top:12px">Aún no hay platos esta semana. Sugiere unos al azar o elígelos abajo.</p>'}
     <div class="acts"><button type="button" class="btn pri" id="cSug">${n ? (full ? 'Cambiar al azar' : 'Completar al azar') : 'Sugerir al azar'}</button>${canCopy ? '<button type="button" class="btn" id="cCopy">Repetir la anterior</button>' : ''}${n ? '<button type="button" class="btn ghost" id="cClear">Vaciar</button>' : ''}</div></div>
     <details class="card pick"${cestaOpen ? ' open' : ''}><summary><span>Elegir platos<small>${DISHES.length} platos · 3 ingredientes · menos de 15 min</small></span></summary><div class="in">${rows}</div></details></div>`;
@@ -1312,7 +1327,7 @@ const drawShop = () => {
   const {need, nDish} = shopNeed(), st = shopWeek();
   let n = 0, all = 0;
   const intro = shopW === 2 ? `Ingredientes para cocinar <b>una vez cada uno de los ${DISHES.length} platos</b>. Sin desayuno ni merienda.`
-    : nDish ? `<b>${nDish} comidas</b> elegidas para ${wrange(st)}, más 7 desayunos y 7 meriendas. El viernes a mediodía es poke y no cuenta.`
+    : nDish ? `<b>${nDish} comidas</b> elegidas para ${wrange(st)}, más 7 desayunos y 7 meriendas. El viernes (poke y cena en Lloret) no cuenta.`
     : `Todavía no has elegido platos para ${wrange(st)}: abajo solo salen el desayuno y la merienda de 7 días. Elígelos en <a href="#comida">Platos</a> y la lista se completa sola.`;
   const html = AISLES.map(a => {
     const rows = Object.keys(ITEMS).filter(it => ITEMS[it][2] === a && need[it] > 0).map(it => {
